@@ -26,32 +26,10 @@ from xml.sax.saxutils import escape as e, unescape
 # ------------------------------------------------------------------ DATA
 NAME = "Adib Alqurashi"
 OWNER = "adib-alqurashi"  # dropped from the front of my own repository names in Activity
-BIO = (  # **bold** marks the phrases a quick reader should catch
-    "I'm Adib, a **data science and engineering student at KFUPM**. I love mathematics and programming, and "
-    "I want a career in research and university teaching. The field I'm aiming for is **scientific machine "
-    "learning**: teaching computers to learn from data while following the laws of physics, so they can "
-    "predict how things like heat, fluids and materials behave. For now I'm building the foundations, "
-    "sharing what I learn in public, and making projects with other students."
+BIO = (
+    'I am Adib, a **data science and engineering student at KFUPM**. I enjoy **reading and writing research papers**. I am interested in **AI research** broadly: how AI works, and the **mathematics behind it**. I share what I learn in public while I build my foundations.'
 )
-SELECTED = [  # kicker, title, text, link text, href. Two per row; the href goes in README.md
-    ("Research", "Spikes become jumps",
-     "My Principia Fall Competition 2026 entry: a paper and experiments on when a backward recursion "
-     "converges to its ODE, and what it means for residual networks.",
-     "Principia-Fall-Competition-2026  →",
-     "https://github.com/adib-alqurashi/Principia-Fall-Competition-2026"),
-    ("Notes", "Adib's Mind",
-     "My public notes in Obsidian: KFUPM courses, handwritten problems in LaTeX, and the articles I'm writing.",
-     "github.com/adib-alqurashi/AdibMind  →", "https://github.com/adib-alqurashi/AdibMind"),
-    ("Tools", "Obsidian plugins",
-     "I build plugins for Obsidian, the app I keep my notes in. My first is a study timer in the status "
-     "bar, with streaks, weekly totals and a calendar of dated tasks.",
-     "prototypes / obsidian / study-timer  →",
-     "https://github.com/adib-alqurashi/prototypes/tree/main/obsidian/study-timer"),
-    ("Open source", "KFUPM Computer Club website",
-     "I managed the project and mentored its contributors, from issues to reviews and merges. "
-     "Built with Astro and Supabase.",
-     "cckfupm.vercel.app  →", "https://cckfupm.vercel.app"),
-]
+SELECTED = []
 
 # ------------------------------------------------------------------ THEME
 SERIF = "Fr, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -181,8 +159,7 @@ def head(th):
     card_h = last + pad + 8 - y
     p.append(rect(M, y, W - 2 * M, card_h, th["soft"], 10, f'stroke="{th["rule"]}"'))
     p.append(body)
-    y += card_h + 58
-    p.append(heading(M, y, "Selected work", th))
+    y += card_h + 24
     lab = f"{NAME}. {BIO.replace('**', '')}"
     return svg(th, W, y + 12, "".join(p), lab)
 
